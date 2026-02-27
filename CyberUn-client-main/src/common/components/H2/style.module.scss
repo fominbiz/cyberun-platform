@@ -1,0 +1,15 @@
+@import "../../style/breakpoints.scss";
+
+.h2 {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 36px;
+  color: #2F2F2F;
+  text-align: start;
+}
+
+@media (max-width: $sm) {
+  .h2 {
+    font-size: 18px;
+  }
+}

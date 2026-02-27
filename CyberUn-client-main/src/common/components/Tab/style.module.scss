@@ -1,0 +1,35 @@
+.tab-container {
+  display: flex;
+  flex-wrap: wrap;  // Позволяет переносить кнопки на следующую строку при нехватке места
+  border-bottom: 2px solid #ccc;
+  margin-bottom: 20px;
+  gap: 1px;
+}
+
+.tab-button {
+  background-color: #A68DCC;
+  border: none;
+  padding: 10px 30px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  flex-grow: 1;  // Кнопки будут занимать равное пространство
+  text-align: center;  // Центрируем текст внутри кнопок
+}
+
+.tab-button:hover {
+  background-color: #5753c9;
+}
+
+.active {
+  border-bottom: 2px solid #6C63FF;
+  font-weight: bold;
+  background-color: #6C63FF;
+}
+
+@media (max-width: 768px) {
+  .tab-button {
+    padding: 10px 20px;
+    font-size: 14px;  // Уменьшаем размер шрифта на мобильных устройствах
+  }
+}

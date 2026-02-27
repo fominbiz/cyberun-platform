@@ -1,0 +1,121 @@
+@import "../../../common/style/breakpoints.scss";
+
+.container {
+  position: relative;
+  display: flex;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 50px;
+  padding-bottom: 15px;
+  width: 85%;
+  margin: 0 auto;
+  height: 88vh;
+  min-height: 88vh;
+  overflow-y: auto;
+}
+
+.content {
+  padding: 50px 100px;
+  width: 100%;
+  text-align: left;
+}
+
+.title-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.search-input {
+  display: block;
+  width: 100%;
+  background-color: #EFEFEF;
+  border-radius: 30px;
+  text-align: center;
+  padding: 10px;
+  border: none;
+  outline: none;
+  margin-bottom: 20px;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #e0e0e0;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.link {
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.active, .inactive {
+  position: relative;
+  padding-left: 20px;
+}
+
+.active::before, .inactive::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+}
+
+.active::before {
+  background-color: #66CCA7;
+}
+
+.inactive::before {
+  background-color: #DE5462;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .title-button {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .search-input {
+    padding: 15px;
+  }
+}

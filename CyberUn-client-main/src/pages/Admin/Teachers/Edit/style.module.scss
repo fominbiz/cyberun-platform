@@ -1,0 +1,104 @@
+@import "../../../../common/style/breakpoints.scss";
+
+.container {
+  position: relative;
+  display: flex;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 50px;
+  padding-bottom: 15px;
+  width: 85%;
+  margin: 0 auto;
+  height: 88vh;
+  min-height: 88vh;
+  overflow-y: auto;
+}
+
+.content {
+  padding: 50px 100px;
+  width: 100%;
+  text-align: left;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 16px;
+  color: #000;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  background-color: #EFEFEF;
+  border-radius: 30px;
+  text-align: center;
+  border: none;
+  outline: none;
+}
+
+.groups-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.groups-list div {
+  display: flex;
+  align-items: center;
+}
+
+.groups-list input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: #6C63FF;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #5753c9;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .form {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+  }
+}

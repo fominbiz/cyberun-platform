@@ -1,0 +1,149 @@
+@import "../../common/style/breakpoints.scss";
+
+.container {
+  position: relative;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 50px;
+  height: 88vh;
+  padding-bottom: 15px;
+  width: 85%;
+}
+
+.course {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+
+  &__body {
+    width: 70%;
+    margin: 55px auto 30px auto;
+    position: relative;
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+  &__title-adapt {
+    width: 70%;
+  }
+  &__back {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    font-weight: 700;
+    font-size: 14px;
+    color: #888888;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+  &__module {
+    margin: 20px 0 0 0;
+  }
+  &__description {
+    font-weight: 600;
+    font-size: 10px;
+    color: #302E2E;
+    text-align: start;
+    margin: 10px 0 0 0;
+  }
+}
+
+.homework {
+  &__input-block {
+    background-color: #F2F2F2;
+    margin: 10px 0 0 0;
+    padding: 15px 20px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__input {
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    &:focus {
+      background: none;
+      border: none;
+    }
+  }
+  &__input-functions {
+    display: flex;
+    align-items: center;
+    padding: 0 0 0 20px;
+  }
+  &__attach-file {
+    cursor: pointer;
+  }
+  &__send-file {
+    cursor: pointer;
+    margin: 0 0 0 20px;
+  }
+
+  &__history {
+    margin: 20px 0 0 0;
+  }
+}
+
+.message {
+  display: flex;
+  margin: 15px 0 0 0;
+
+  &__person-info {
+    margin: 0 0 0 15px;
+  }
+
+  &__person-text {
+    display: flex;
+    align-items: center;
+  }
+  &__icon {
+    min-width: 40px;
+    height: fit-content;
+  }
+  &__person-file {
+    text-decoration: underline;
+    font-weight: 300;
+    font-size: 10px;
+    color: #959595;
+    margin: 0 0 0 5px;
+  }
+
+  &--answer {
+    justify-content: flex-end;
+
+    .message__icon {
+      order: 3;
+    }
+    .message__person-info {
+      order: 1;
+      margin: 0 15px 0 0;
+    }
+  }
+}
+
+@media (max-width: $lg) {
+  .container {
+    border-radius: 0;
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 15px;
+    padding: 30px 0 0 0;
+    width: 100%;
+  }
+  .course {
+    &__body {
+      width: 95%;
+    }
+  }
+}
+
+@media (max-width: $md) {
+
+}

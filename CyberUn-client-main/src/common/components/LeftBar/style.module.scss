@@ -1,0 +1,143 @@
+@import "../../style/breakpoints.scss";
+
+.left-bar {
+  min-width: 200px;
+  max-width: 200px;
+  min-height: 88vh;
+  background-color: black;
+  margin: 0 0 -15px 0;
+  border-radius: 50px 0 0 50px;
+  background: linear-gradient(158.96deg, #9C99E8 -14.94%, #D5B8DA 102.93%);
+  padding: 30px 20px 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &__icon {
+    max-width: 100%;
+    height: auto;
+  }
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  &__nav-item {
+    font-family: 'Lato';
+    font-weight: 700;
+    font-size: 16px;
+    color: #FFFFFF;
+    text-decoration: none;
+    text-align: start;
+  }
+  &__nav-item:not(:first-of-type) {
+    margin: 60px 0 0 0;
+  }
+
+  &__controlling {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__exit {
+    font-family: 'Lato';
+    font-weight: 500;
+    font-size: 16px;
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+}
+
+.left-bar__settings {
+  transition: .3s;
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+
+.header-mob {
+  display: none;
+}
+
+@media (max-width: $lg) {
+  .left-bar {
+    display: none;
+  }
+
+  .header-mob {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: block;
+    z-index: 10;
+
+    &__controlling {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    &__exit {
+      font-family: 'Lato';
+      font-weight: 500;
+      font-size: 16px;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    &__nav {
+      background: linear-gradient(158.96deg, #9C99E8 -14.94%, #D5B8DA 102.93%);
+      padding: 10px 20px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    &__menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translateX(-100%);
+      width: 250px;
+      height: 100%;
+      background: linear-gradient(158.96deg, #9C99E8 -14.94%, #D5B8DA 102.93%);
+      font-family: 'Lato';
+      font-weight: 500;
+      font-size: 16px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px;
+      transition: transform 0.3s ease-in-out;
+
+      &--active {
+        transform: translateX(0);
+      }
+
+      &-item {
+        &:not(:first-of-type) {
+          margin: 20px 0 0 0;
+        }
+      }
+
+      &-items {
+        list-style: none;
+      }
+
+      &-img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      &-link {
+        font-family: 'Lato';
+        font-weight: 500;
+        font-size: 16px;
+        color: #FFFFFF;
+      }
+    }
+  }
+}

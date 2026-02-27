@@ -1,0 +1,2 @@
+ALLOWED_CORS_ORIGIN=http://platform.cyberun.ru
+CYBERUN_API_DATABASE_PASSWORD=

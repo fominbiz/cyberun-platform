@@ -1,0 +1,294 @@
+@import "../../../../common/style/breakpoints.scss";
+
+.container {
+  position: relative;
+  display: flex;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 50px;
+  padding-bottom: 15px;
+  width: 85%;
+  margin: 0 auto;
+  height: 88vh;
+  overflow-y: auto;
+}
+
+.content {
+  padding: 50px 100px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  .teacherSelect {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    label {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    select {
+      padding: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+  }
+}
+
+.modules {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.module {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lesson {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.lesson span {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.date-picker {
+  width: 200px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.add-test-button, .edit-button {
+  flex: 1;
+  padding: 10px;
+  margin-left: 10px;
+  border-radius: 5px;
+  background-color: #6C63FF;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  width: 200px;
+}
+
+.add-test-button:hover, .edit-button:hover {
+  background-color: #5753c9;
+}
+
+.students {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+
+  .students-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .table {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+
+  .plus_button {
+    background-color: #9C9C9C;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: #6C63FF;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #5753c9;
+}
+
+.test-results {
+  .table {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+  }
+
+  .circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+  }
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 80%;
+  max-width: 500px;
+  margin: 0 auto;
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .input, .textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  .textarea {
+    resize: vertical;
+    height: 100px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    button {
+      flex: 1;
+      margin: 0 5px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .modules {
+    gap: 10px;
+  }
+
+  .module {
+    padding: 15px;
+  }
+
+  .lesson {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .date-picker, .add-test-button, .edit-button {
+    width: 100%;
+  }
+
+  .students-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .plus_button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .popup {
+    width: 90%;
+    max-width: none;
+    padding: 10px;
+
+    h2 {
+      font-size: 18px;
+    }
+
+    .input, .textarea {
+      font-size: 14px;
+    }
+
+    .buttons {
+      flex-direction: column;
+      button {
+        margin: 5px 0;
+      }
+    }
+  }
+}

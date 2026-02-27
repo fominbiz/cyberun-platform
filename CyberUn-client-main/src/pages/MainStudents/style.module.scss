@@ -1,0 +1,113 @@
+@import "../../common/style/breakpoints.scss";
+
+.container {
+  position: relative;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 50px;
+  height: 88vh;
+  padding-bottom: 15px;
+  width: 85%;
+  overflow-y: auto; // Ensure vertical scrolling if content exceeds height
+}
+
+.main-students {
+  display: flex;
+  justify-content: space-between;
+}
+
+.main-content {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 45% 40%;
+  justify-content: space-between;
+  padding: 45px;
+
+  &::-webkit-scrollbar {
+    width: 0;
+  }
+
+  &__courses {
+    margin: 40px 0 0 0;
+    
+    &-all {
+      font-weight: 500;
+      font-size: 14px;
+      color: #000000;
+      text-align: start;
+      opacity: 0.3;
+      margin: 10px 0 0 0;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+  &__passed-course {
+    margin: 15px 0 0 0;
+    &:hover {
+      text-decoration: none;
+    }
+  }
+  &__upcoming-lessons {
+    font-weight: 500;
+    font-size: 14px;
+    color: #242424;
+    opacity: 0.61;
+    text-align: start;
+    margin: 20px 0 0 0;
+  }
+  &__lessons-line {
+    padding: 0;
+    height: 0;
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    margin: 15px 0 15px 0;
+  }
+  &__lessons {
+    margin: 20px 0 0 0;
+  }
+  &__lesson {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    span {
+      color: #FFB118;
+      font-weight: 600;
+      font-size: 12px;
+    }
+  }
+  &__lesson:nth-child(2) {
+    color: #235291;
+  }
+  &__communication {
+    margin-top: 20px;
+  }
+}
+
+.homework {
+  margin: 20px 0 0 0;
+}
+
+@media (max-width: $lg) {
+  .container {
+    border-radius: 0;
+    height: 100%;
+    width: 100%;
+    padding-bottom: 15px;
+    padding: 80px 0 30px 0;
+  }
+  .main-students {
+    padding: 80px 2.5% 30px 2.5%;
+  }
+  .main-content {
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-content__communication {
+    margin-top: 20px;
+  }
+}

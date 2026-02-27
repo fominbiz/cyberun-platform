@@ -1,0 +1,43 @@
+@import "../../common/style/breakpoints.scss";
+
+.container {
+  position: relative;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 50px;
+  height: 88vh;
+  padding-bottom: 15px;
+  width: 85%;
+}
+
+.achievements {
+  display: flex;
+  justify-content: space-between;
+
+  &__body {
+    width: 70%;
+    margin: 55px auto 30px auto;
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+}
+
+@media (max-width: $lg) {
+  .container {
+    border-radius: 0;
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 15px;
+    padding: 30px 0 0 0;
+    width: 100%;
+  }
+  .achievements {
+    &__body {
+      width: 95%;
+      margin: 55px auto 30px auto;
+    }
+  }
+}

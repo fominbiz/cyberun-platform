@@ -1,0 +1,381 @@
+@import "../../common/style/breakpoints.scss";
+
+.container {
+  position: relative;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 50px;
+  height: 88vh;
+  padding-bottom: 15px;
+  width: 85%;
+
+  @media (max-width: $lg) {
+    border-radius: 0;
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 15px;
+    padding: 30px 0 0 0;
+  }
+}
+
+.lessons {
+  display: flex;
+  justify-content: space-between;
+
+  &__body {
+    width: 70%;
+    margin: 55px auto 30px auto;
+    overflow: auto;
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+
+    @media (max-width: $lg) {
+      width: 95%;
+    }
+  }
+
+  &__courseTitle,
+  &__courseName,
+  &__description {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 0 0;
+
+    @media (max-width: $sm) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__description {
+    text-align: start;
+    font-weight: 600;
+    font-size: 14px;
+    color: #000000;
+    line-height: 21px;
+    margin: 15px 0 0 0;
+
+    &-list {
+      margin: 0 0 0 15px;
+    }
+
+    @media (min-width: $lg) {
+      font-size: 10px;
+      line-height: 19px;
+    }
+  }
+}
+
+.lessons__homework {
+  text-align: left;
+  margin-top: 20px;
+  margin-bottom: 30px;
+
+  & h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  & h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  & p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #444;
+  }
+}
+
+.message {
+  display: flex;
+  margin: 15px 0;
+
+  &__person-info {
+    margin: 0 15px;
+    font-size: 18px; // Уменьшение размера шрифта
+  }
+
+  &__person-text {
+    display: flex;
+    align-items: center;
+  }
+
+  &__icon {
+    width: 40px; // Уменьшение размера аватарки
+    height: 40px;
+    border-radius: 50%; // Округление аватарки
+    object-fit: cover; // Центровка изображения
+  }
+
+  &__person-file {
+    text-decoration: underline;
+    font-weight: 300;
+    font-size: 12px;
+    color: #959595;
+    margin-left: 5px;
+  }
+
+  &--answer {
+    justify-content: flex-end;
+
+    .message__icon {
+      order: 3;
+    }
+
+    .message__person-info {
+      order: 1;
+      margin-right: 15px;
+    }
+  }
+
+  @media (max-width: $sm) {
+    font-size: 14px;
+  }
+}
+
+.lessons__chat {
+  margin-top: 40px;
+  
+  &__history {
+    margin: 20px 0;
+    /* Убираем ограничения по высоте и скролл */
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .message {
+    display: flex;
+    align-items: flex-start;
+    margin: 15px 0;
+    word-break: break-word;
+
+    &--answer {
+      justify-content: flex-end;
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    &__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+      object-fit: cover;
+    }
+
+    &__person-info {
+      display: flex;
+      flex-direction: column;
+      max-width: 75%;
+    }
+
+    &__person-text {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #333;
+    }
+  }
+}
+
+.lessons__video {
+  margin-top: 20px;
+  text-align: left;
+
+  @media (max-width: $sm) {
+    margin-top: 15px;
+  }
+
+  .reactPlayer {
+    max-width: 100%;
+    height: 100%;
+
+    @media (max-width: $sm) {
+      height: 100%;
+    }
+  }
+}
+
+
+.near-lessons {
+  display: grid;
+  grid-template-columns: 48% 48%;
+  justify-content: space-between;
+  margin: 25px 0 0 0;
+
+  @media (max-width: $sm) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.passed-lessons {
+  margin: 20px 0 0 0;
+
+  &__lessons {
+    display: grid;
+    grid-template-columns: 48% 48%;
+    justify-content: space-between;
+    grid-gap: 5px;
+
+    @media (max-width: $sm) {
+      grid-template-columns: 1fr;
+      grid-gap: 5px;
+    }
+  }
+}
+
+.message__person-file {
+  text-decoration: underline;
+  font-weight: 300;
+  font-size: 12px;
+  color: #959595;
+  margin-left: 5px;
+  position: relative;
+
+  &:hover {
+    text-decoration: none;
+    color: #333;
+
+    .downloadIcon {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+.downloadIcon {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: url('../../../public/download-icon.svg') no-repeat;
+  width: 16px;
+  height: 16px;
+  transition: visibility 0.2s, opacity 0.2s;
+}
+
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 5px;
+
+  .attachment {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    margin-bottom: 10px;
+
+    &Icon {
+      width: 16px;
+      height: 16px;
+      margin-right: 5px;
+    }
+
+    &Link {
+      font-size: 14px;
+      color: #007bff;
+      text-decoration: underline;
+
+      &:hover {
+        color: #0056b3;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.lessons__chat__input-block {
+  background-color: #f2f2f2;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.lessons__chat__input {
+  flex-grow: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding-right: 10px;
+}
+
+.lessons__chat__input-functions {
+  display: flex;
+  align-items: center;
+
+  .lessons__chat__attach-file {
+    cursor: pointer;
+    margin-right: 10px;
+  }
+
+  .lessons__chat__send-file {
+    cursor: pointer;
+  }
+}
+
+.lessons__files {
+  margin-top: 20px;
+  text-align: left;
+
+  h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+  }
+}
+
+.filesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.fileLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.fileIcon {
+  width: 60px;
+  height: 60px;
+  background-color: #ffaa05;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.fileName {
+  font-size: 12px;
+  text-align: center;
+  word-wrap: break-word;
+}

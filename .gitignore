@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes (не нужны в git)
+postgres_data/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Node
+node_modules/
+
+# Ruby
+/CyberUn-backend-main/tmp/
+/CyberUn-backend-main/log/
+/CyberUn-backend-main/storage/
+
+# PDF docs (необязательно хранить в git)
+*.pdf

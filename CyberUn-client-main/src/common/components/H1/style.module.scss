@@ -1,0 +1,17 @@
+@import "../../style/breakpoints.scss";
+
+.h1 {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 36px;
+  color: #2F2F2F;
+  text-align: start;
+  padding-top: 20px; // Adjust padding to ensure it doesn't overlap with the navbar
+}
+
+@media (max-width: $sm) {
+  .h1 {
+    font-size: 20px;
+    padding-top: 40px; // Adjust padding for mobile view to ensure it doesn't overlap with the navbar
+  }
+}
